@@ -211,7 +211,8 @@ function createHandler ({ config, commands }) {
           const tone = {
             phoneJid: pn || (sender.endsWith('@s.whatsapp.net') ? sender : null),
             pushName: msg.pushName,
-            isOwner: ids.some(j => config.isOwner(j))
+            isOwner: ids.some(j => config.isOwner(j)),
+            isCreator: ids.some(j => config.isCreator(j))
           }
           const quoted = msg.message?.extendedTextMessage?.contextInfo?.participant
           const toBot = Boolean(quoted) && botJids(sock).includes(jidNormalizedUser(quoted))
@@ -255,6 +256,7 @@ function createHandler ({ config, commands }) {
               phoneJid: pn || (sender.endsWith('@s.whatsapp.net') ? sender : null),
               pushName: msg.pushName,
               isOwner,
+              isCreator: senderIds.some(j => config.isCreator(j)),
               semMasayoshi: true
             })
             await sock.sendMessage(from, { text: answer }, { quoted: msg })

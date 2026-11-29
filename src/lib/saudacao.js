@@ -98,11 +98,13 @@ function format (set, { semMasayoshi = false } = {}) {
 }
 
 /**
- * Tom da resposta para quem mandou a mensagem: 'chefe' (donos) | 'ela' |
+ * Tom da resposta para quem mandou a mensagem: 'criador' (quem criou o bot) |
+ * 'chefe' (outros donos) | 'ela' |
  * 'ele' | 'todos'. Ordem: nome no portal → nome do WhatsApp → 'todos'
  * (serve para qualquer pessoa).
  */
-async function toneOf (ids, { phoneJid, pushName, isOwner = false } = {}) {
+async function toneOf (ids, { phoneJid, pushName, isOwner = false, isCreator = false } = {}) {
+  if (isCreator) return 'criador'
   if (isOwner) return 'chefe'
   const g = await guessByName(await portalName(phoneJid)) || await guessByName(pushName)
   return g || 'todos'

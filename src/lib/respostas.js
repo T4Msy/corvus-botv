@@ -5,7 +5,7 @@ const saudacao = require('./saudacao')
 const FRASES = require('../data/respostas')
 
 /**
- * Respostas automáticas além das saudações, no mesmo tom (chefe/ela/ele/todos):
+ * Respostas automáticas além das saudações, no mesmo tom (criador/chefe/ela/ele/todos):
  *  - "obrigado, Corvus" e "te amo, Corvus" (precisa citar o bot ou responder a ele)
  *  - "tô triste" / "dia ruim" (carinho; não precisa citar o bot)
  *  - "olha quem apareceu" para quem volta a falar depois de SUMIDO_DIAS

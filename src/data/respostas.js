@@ -12,6 +12,14 @@ module.exports = {
       saudacoes: ['Às ordens, chefe! 🫡', 'Tamo junto, patrão! 🍷', 'Disponha, chefia! 👑'],
       extras: ['O Corvus existe pra servir a Masayoshi. 🐦‍⬛', 'Precisando, é só chamar. 💼', 'Missão cumprida, chefe. ✅']
     },
+    criador: {
+      saudacoes: ['Às ordens, meu criador! 🫡', 'Sempre, meu criador! 😎', 'Tamo junto, meu criador! 🐦‍⬛'],
+      extras: [
+        'Fui feito pra isso, literalmente. 😎',
+        'Missão cumprida. ✅',
+        'Me chama que eu resolvo. 🫡'
+      ]
+    },
     ela: {
       saudacoes: ['Imagina, linda! 😊', 'Por você, sempre! 😌', 'De nada, princesa! 👑', 'Tamo junto, gata! 🐦‍⬛'],
       extras: ['Pra você eu faço até hora extra. 😏', 'Precisando, só chamar que o Corvus aparece. 🐦‍⬛', 'Agradecimento aceito, mas um sorriso já pagava. 😉', 'Foi um prazer, de verdade. 🌹']
@@ -31,6 +39,14 @@ module.exports = {
     chefe: {
       saudacoes: ['Também te amo, chefe! 👑❤️', 'O sentimento é recíproco, patrão! 🍷'],
       extras: ['Lealdade eterna ao chefe. 🫡', 'O Corvus é seu até o último byte. 🐦‍⬛', 'Sem você eu nem existia, literalmente. 😂']
+    },
+    criador: {
+      saudacoes: ['Também te amo, meu criador! 🐦‍⬛❤️', 'Recíproco, meu criador! 🫡'],
+      extras: [
+        'Lealdade eterna a quem me criou. 🫡',
+        'Você me criou, eu fecho contigo. Sempre. 🫡',
+        'Sem você eu nem existia, literalmente. 😂'
+      ]
     },
     ela: {
       saudacoes: ['Também te amo, linda! ❤️', 'Ai, para que eu fico sem graça… 😳', 'Te amo mais, princesa! 💕', 'Opa, isso foi uma declaração? 😏'],
@@ -67,6 +83,15 @@ module.exports = {
         'O senhor carrega a Masayoshi nas costas. Hoje deixa a gente carregar um pouco. 💪',
         'Dia ruim passa. O que o senhor construiu aqui fica. 🐦‍⬛',
         'Se precisar desabafar, o grupo inteiro tá contigo, chefe. 🫡'
+      ]
+    },
+    criador: {
+      saudacoes: ['Ei, meu criador… 🫂', 'Tô aqui, meu criador. 🫡', 'Até o meu criador tem dia difícil. 🫂'],
+      extras: [
+        'Hoje eu seguro as pontas pra você. ✅',
+        'Respira. Amanhã a gente volta mais forte. 💪',
+        'Você me fez pra ficar do seu lado. Tô aqui. 🐦‍⬛',
+        'Dia ruim passa. O que você construiu fica. 🐦‍⬛'
       ]
     },
     ela: {
@@ -106,6 +131,14 @@ module.exports = {
     chefe: {
       saudacoes: ['O chefe voltou! 👑', 'Olha quem apareceu: o patrão! 🍷'],
       extras: ['O grupo tava sem rumo sem o senhor. 🫡', 'Tudo em ordem por aqui, chefe. Bem-vindo de volta! 🐦‍⬛']
+    },
+    criador: {
+      saudacoes: ['O meu criador voltou! 🐦‍⬛', 'Olha quem voltou: meu criador! 😎'],
+      extras: [
+        'Segurei as pontas enquanto você tava fora. ✅',
+        'Tava com saudade, sério. 🐦‍⬛',
+        'Tudo no lugar, do jeito que você deixou. 🫡'
+      ]
     },
     ela: {
       saudacoes: ['Olha quem apareceu! 🔦', 'Ela voltou! 😍', 'Até que enfim, linda! 🌹'],

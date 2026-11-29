@@ -53,6 +53,12 @@ function loadSettings () {
     .filter(Boolean)
   const ownerIds = new Set(ownerNumbers.flatMap(brVariants))
 
+  // Dono que criou o bot: recebe o tom "meu criador" nas saudações (os outros
+  // donos seguem com o tom "chefe"). Só no .env: o repositório é público.
+  const creatorIds = new Set(
+    String(process.env.CREATOR_NUMBERS || '').split(',').map(normalizeNumber).filter(Boolean).flatMap(brVariants)
+  )
+
   const config = {
     prefix,
     botName: settings.botName || 'Corvus',
@@ -71,6 +77,12 @@ function loadSettings () {
       // Só a parte do usuário: "5531...:12@s.whatsapp.net" → "5531...".
       const num = normalizeNumber(String(jid || '').split('@')[0].split(':')[0])
       return ownerIds.has(num)
+    },
+
+    /** true se o JID/número é de quem criou o bot (CREATOR_NUMBERS no .env). */
+    isCreator (jid) {
+      const num = normalizeNumber(String(jid || '').split('@')[0].split(':')[0])
+      return creatorIds.has(num)
     }
   }
 

@@ -5,7 +5,8 @@
  *  - ela:   tom de um cara cumprimentando uma mulher (galanteio leve)
  *  - ele:   tom de parceiro, puxando assunto
  *  - todos: quem não deu pra saber (serve pra qualquer pessoa)
- *  - chefe: os donos do Corvus
+ *  - chefe:   os donos do Corvus
+ *  - criador: quem criou o bot (CREATOR_NUMBERS no .env): o Corvus falando de quem o criou
  * A resposta junta uma `saudacoes` (em negrito) com uma `extras` embaixo.
  */
 
@@ -70,6 +71,15 @@ module.exports = {
         'Grande líder, a Masayoshi agradece a presença. 🍷',
         'Diga o que precisa, chefe. O Corvus resolve. 💼'
       ]
+    },
+    criador: {
+      saudacoes: ['O meu criador acordou! ☀️', 'Bom dia, meu criador! 🫡', 'Ele acordou. Bom dia, meu criador! 🐦‍⬛', 'De pé antes de você, como sempre. Bom dia, meu criador! 😎'],
+      extras: [
+        'Segurei as pontas a madrugada inteira. ✅',
+        'Fui feito pra isso, literalmente. 😎',
+        'Seu bot nunca dorme. Pode contar comigo. 🐦‍⬛',
+        'Às ordens desde o primeiro byte. 🫡'
+      ]
     }
   },
 
@@ -120,6 +130,15 @@ module.exports = {
         'A Masayoshi segue firme sob seu comando. 🏛️',
         'Chefe presente, tarde garantida. 🔥'
       ]
+    },
+    criador: {
+      saudacoes: ['Boa tarde, meu criador! 🫡', 'O meu criador apareceu! 🐦‍⬛', 'Às ordens, meu criador. Boa tarde! 😎'],
+      extras: [
+        'Segurei as pontas a manhã toda. ✅',
+        'Fui feito pra isso, literalmente. 😎',
+        'Nenhum erro, nenhuma queda. Do jeito que você me fez. 🐦‍⬛',
+        'Me dá uma missão que eu resolvo. 🫡'
+      ]
     }
   },
 
@@ -169,6 +188,15 @@ module.exports = {
         'Missão do dia cumprida. Ordens pra amanhã? 🫡',
         'Um brinde ao chefe antes de dormir. 🥂',
         'Grupo em ordem, chefe. Boa noite e bom descanso. 💤'
+      ]
+    },
+    criador: {
+      saudacoes: ['Boa noite, meu criador! 🌙', 'Pode ir descansar, meu criador. 🫡', 'Boa noite, meu criador. O turno agora é meu. 🐦‍⬛'],
+      extras: [
+        'Eu seguro as pontas até você voltar. ✅',
+        'Fui feito pra isso, literalmente. 😎',
+        'Seu bot não dorme. Fico de vigia a noite inteira. 🌙',
+        'Mais um dia no ar sem cair. Missão cumprida. 🫡'
       ]
     }
   }
