@@ -57,7 +57,7 @@ function touch (chat, sender, now = Date.now()) {
 
 /** Texto da resposta `tipo` ('obrigado' | 'amor' | 'sumido'); opts como em saudacao.toneOf. */
 async function reply (tipo, ids, opts) {
-  return saudacao.format(FRASES[tipo][await saudacao.toneOf(ids, opts)])
+  return saudacao.formatTone(FRASES[tipo], await saudacao.toneOf(ids, opts), opts)
 }
 
 module.exports = { detect, detectTriste, touch, reply, SUMIDO_DIAS }
