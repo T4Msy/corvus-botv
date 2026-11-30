@@ -36,7 +36,7 @@ module.exports = {
     ele: {
       saudacoes: [
         'Bom dia, irmão! Suave? 🤜🤛', 'Bom dia, mano! Tranquilo? 😎', 'Bom dia, parceiro! Firmeza? 💪',
-        'Bom dia, chefe! Como é que tá? 🍷', 'Bom dia, meu consagrado! 🙌', 'Bom dia, guerreiro! ⚔️'
+        'Bom dia, camarada! Como é que tá? 🍷', 'Bom dia, meu consagrado! 🙌', 'Bom dia, guerreiro! ⚔️'
       ],
       extras: [
         'Bora que hoje o dia é nosso. 🔥',
