@@ -11,7 +11,7 @@ const variantsOf = phone => config.phoneVariants(String(phone || '')).filter(v =
 
 /**
  * Resposta automática a "bom dia", "boa tarde" e "boa noite": uma vez por
- * pessoa, por período, por dia em cada grupo. Donos recebem a de chefe; os
+ * pessoa, por período, por dia em cada grupo. Cargos ativos do portal definem o tratamento institucional; os
  * demais, o tom pelo primeiro nome (estatística do IBGE); na dúvida, a
  * versão que serve para todo mundo. As frases ficam em src/data/saudacoes.js.
  */
@@ -79,13 +79,13 @@ async function guessByName (name) {
 }
 
 /** Nome da pessoa no portal (pelo número do WhatsApp). */
-async function portalName (phoneJid) {
+async function portalProfile (phoneJid) {
   const supabase = require('./supabase')
   const phone = String(phoneJid || '').split('@')[0].split(':')[0]
   if (!supabase.enabled() || !/^\d{10,15}$/.test(phone)) return null
   try {
-    const rows = await supabase.select(`member_whatsapp?select=profiles(name)&whatsapp=in.(${variantsOf(phone).join(',')})`)
-    return rows[0]?.profiles?.name || null
+    const rows = await supabase.select(`member_whatsapp?select=profiles(name,role,tier,status)&whatsapp=in.(${variantsOf(phone).join(',')})`)
+    return rows.length === 1 ? rows[0]?.profiles || null : null
   } catch {
     return null
   }
@@ -103,16 +103,33 @@ function format (set, { semMasayoshi = false } = {}) {
  * 'ele' | 'todos'. Ordem: nome no portal → nome do WhatsApp → 'todos'
  * (serve para qualquer pessoa).
  */
-async function toneOf (ids, { phoneJid, pushName, isOwner = false, isCreator = false } = {}) {
+async function toneOf (ids, { phoneJid, pushName, isCreator = false, semMasayoshi = false } = {}) {
   if (isCreator) return 'criador'
-  if (isOwner) return 'chefe'
-  const g = await guessByName(await portalName(phoneJid)) || await guessByName(pushName)
+  const profile = await portalProfile(phoneJid)
+  if (!semMasayoshi && profile?.status === 'ativo' && profile.tier === 'diretoria') {
+    const role = String(profile.role || '').trim().toLowerCase()
+    if (role === 'fundador') return 'chefe'
+    if (/^coordenador[a]? geral$/.test(role)) return role.startsWith('coordenadora') ? 'coordenadora' : 'coordenador'
+    if (/^diretor[a]?\b/.test(role)) return 'diretoria'
+  }
+  const g = await guessByName(profile?.name) || await guessByName(pushName)
   return g || 'todos'
+}
+
+/** Respostas institucionais sem confundir cargo com acesso técnico ao bot. */
+function formatTone (sets, tone, opts) {
+  if (sets[tone]) return format(sets[tone], opts)
+  const title = tone === 'coordenadora' ? 'Coordenadora' : tone === 'coordenador' ? 'Coordenador' : 'Diretoria'
+  const base = sets.todos
+  return format({
+    saudacoes: base.saudacoes.map(line => line + ' — ' + title),
+    extras: base.extras
+  }, opts)
 }
 
 /** Texto da saudação do `periodo` (opts: os de toneOf + semMasayoshi). */
 async function reply (periodo, ids, opts) {
-  return format(FRASES[periodo][await toneOf(ids, opts)], opts)
+  return formatTone(FRASES[periodo], await toneOf(ids, opts), opts)
 }
 
 /** 'ela' | 'ele' | null de um membro do portal, pelo nome. Usado no aviso de aniversário. */
@@ -120,4 +137,4 @@ function generoOf ({ name }) {
   return guessByName(name)
 }
 
-module.exports = { detect, firstToday, reply, toneOf, format, generoOf }
+module.exports = { detect, firstToday, reply, toneOf, format, formatTone, generoOf }
